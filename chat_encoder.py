@@ -364,8 +364,8 @@ def collect_youtube(video_id: str, buffer: "ChatBuffer"):
 
 
 def collect_chzzk(channel_id: str, buffer: "ChatBuffer",
-                  nid_aut: str = "P4CODW75olvWAD7LUrO1HD9xFKBaDvAFhIHXZgmUlN3qb7URIwTteFCQaqVH1", 
-                  nid_ses: str = "AAABjXmr4p2vBWn/thkI3kgsbQZuUM24jLnABd8iFgECAD/+VhmpP4BErJwlEj+06I2RJR1q4GUXIqqK3g89ry6R4QPPB2gvb26Bz1CMPui4yHzWzapfyWm1L7roSlyEUQTQwHOWyQ+vNuFHDBkuqucgqCTn8DK4PtBYbeqDbZ6QlI68pSGBd84nvMjPvmJkMfZ97bvu+IfjrHe1moPI+m7Il1c5cVO/HcO66yKESeyz1ytv/xoUmykDLIlPsboFQCZQHWpjQwM7XnWlEdvdP0uct9PVHW/8M32YxvjeXxJjsWgYifnH9IXirXwWKNZg4bODD8EK0+QMOkbWNwzd+mkPn9I6ON1RhZFniHXZVCRxbSAdMcCTUlQtSqalKnxejhC63X1gO60ACw4SjeR9QKSNE7YU4Z8szavekl2v/46eN6ToVAr9GoUAYPkVWs/PQxVlZ0MZr8nQNDf/Jnv664gBRTnZxePt6UtOsc2Wy9cx4dTgYVhGeTWHE3uJyFYo1tpA/s6IUiTxZsiDOd/jmt2/yac="):
+                  nid_aut: str = "", 
+                  nid_ses: str = ""):
     """치지직 라이브 채팅 -> buffer. (chzzkpy v2 비공식 API, 네이버 쿠키 필요)
     pip install chzzkpy
     쿠키(NID_AUT, NID_SES)는 인자로 주거나 환경변수로 설정."""
@@ -373,8 +373,8 @@ def collect_chzzk(channel_id: str, buffer: "ChatBuffer",
     # v2 부터 비공식 ChatClient 는 chzzkpy.unofficial.chat 으로 이동함
     from chzzkpy.unofficial.chat import ChatClient, ChatMessage
 
-    nid_aut = nid_aut or os.environ.get("NID_AUT", "P4CODW75olvWAD7LUrO1HD9xFKBaDvAFhIHXZgmUlN3qb7URIwTteFCQaqVH1")
-    nid_ses = nid_ses or os.environ.get("NID_SES", "AAABjXmr4p2vBWn/thkI3kgsbQZuUM24jLnABd8iFgECAD/+VhmpP4BErJwlEj+06I2RJR1q4GUXIqqK3g89ry6R4QPPB2gvb26Bz1CMPui4yHzWzapfyWm1L7roSlyEUQTQwHOWyQ+vNuFHDBkuqucgqCTn8DK4PtBYbeqDbZ6QlI68pSGBd84nvMjPvmJkMfZ97bvu+IfjrHe1moPI+m7Il1c5cVO/HcO66yKESeyz1ytv/xoUmykDLIlPsboFQCZQHWpjQwM7XnWlEdvdP0uct9PVHW/8M32YxvjeXxJjsWgYifnH9IXirXwWKNZg4bODD8EK0+QMOkbWNwzd+mkPn9I6ON1RhZFniHXZVCRxbSAdMcCTUlQtSqalKnxejhC63X1gO60ACw4SjeR9QKSNE7YU4Z8szavekl2v/46eN6ToVAr9GoUAYPkVWs/PQxVlZ0MZr8nQNDf/Jnv664gBRTnZxePt6UtOsc2Wy9cx4dTgYVhGeTWHE3uJyFYo1tpA/s6IUiTxZsiDOd/jmt2/yac=")
+    nid_aut = nid_aut or os.environ.get("NID_AUT", "")
+    nid_ses = nid_ses or os.environ.get("NID_SES", "")
     if not (nid_aut and nid_ses):
         print("[Chzzk] ⚠ NID_AUT / NID_SES 쿠키가 비어 있습니다. "
               "환경변수로 설정하거나 PLATFORM='stdin' 으로 테스트하세요.")
@@ -431,8 +431,8 @@ if __name__ == "__main__":
             import os
             target = collect_chzzk
             args = (STREAM_ID, buffer,
-                    os.environ.get("NID_AUT", "P4CODW75olvWAD7LUrO1HD9xFKBaDvAFhIHXZgmUlN3qb7URIwTteFCQaqVH1"),
-                    os.environ.get("NID_SES", "AAABjXmr4p2vBWn/thkI3kgsbQZuUM24jLnABd8iFgECAD/+VhmpP4BErJwlEj+06I2RJR1q4GUXIqqK3g89ry6R4QPPB2gvb26Bz1CMPui4yHzWzapfyWm1L7roSlyEUQTQwHOWyQ+vNuFHDBkuqucgqCTn8DK4PtBYbeqDbZ6QlI68pSGBd84nvMjPvmJkMfZ97bvu+IfjrHe1moPI+m7Il1c5cVO/HcO66yKESeyz1ytv/xoUmykDLIlPsboFQCZQHWpjQwM7XnWlEdvdP0uct9PVHW/8M32YxvjeXxJjsWgYifnH9IXirXwWKNZg4bODD8EK0+QMOkbWNwzd+mkPn9I6ON1RhZFniHXZVCRxbSAdMcCTUlQtSqalKnxejhC63X1gO60ACw4SjeR9QKSNE7YU4Z8szavekl2v/46eN6ToVAr9GoUAYPkVWs/PQxVlZ0MZr8nQNDf/Jnv664gBRTnZxePt6UtOsc2Wy9cx4dTgYVhGeTWHE3uJyFYo1tpA/s6IUiTxZsiDOd/jmt2/yac="))
+                    os.environ.get("NID_AUT", ""),
+                    os.environ.get("NID_SES", ""))
         else:  # stdin
             target, args = collect_stdin, (buffer,)
         threading.Thread(target=target, args=args, daemon=True).start()
