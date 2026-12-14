@@ -196,4 +196,18 @@ python voice_encoder.py --record 3   # 3초 녹음 후 음성 인코더 결과 �
 
 ## License
 
-<!-- 사용할 라이선스를 정해 기입하세요 (예: MIT). 사용 라이브러리(DeepFace, openSMILE 등)의 라이선스 조건도 함께 확인하세요. -->
+이 프로젝트의 소스 코드는 [MIT License](LICENSE)를 따릅니다.
+Copyright (c) 2026 김민지, 양희민
+
+### 외부 라이브러리 라이선스
+
+이 저장소는 아래 라이브러리를 **포함하지 않고** 설치 의존성으로만 사용합니다. 각 라이브러리는 자체 라이선스를 따르며, 사용 시 해당 조건을 확인하세요.
+
+| 라이브러리 | 용도 | 비고 |
+|---|---|---|
+| DeepFace | 표정 감정 분석 | 저장소 라이선스 확인 |
+| openSMILE (`opensmile`) | eGeMAPS 음향 특징 | **상업적 이용 시 별도 라이선스 필요할 수 있음** |
+| Sentence-Transformers / `jhgan/ko-sroberta-multitask` | 채팅 임베딩 | 모델 카드의 라이선스 확인 |
+| PyTorch, webrtcvad, pytchat, chzzkpy 등 | 기타 | 각 저장소 확인 |
+
+> 치지직·YouTube 채팅 수집은 각 플랫폼의 이용약관을 준수하는 범위에서 학습·연구 목적으로만 사용하세요.<!-- 사용할 라이선스를 정해 기입하세요 (예: MIT). 사용 라이브러리(DeepFace, openSMILE 등)의 라이선스 조건도 함께 확인하세요. -->
